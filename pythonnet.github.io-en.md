@@ -115,7 +115,7 @@ table["key 1"] = "value 1"
 
 Overloaded indexers are supported, using the same notation one would use in C#:
 
-```cs
+```py
 items[0, 2]
 
 items[0, 2, 3]

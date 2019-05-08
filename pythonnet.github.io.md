@@ -1,24 +1,24 @@
 # Python for .NET
 
-Python for .NET (`pythonnet`) is a package that gives Python programmers nearly seamless integration with the .NET 4.0+ Common Language Runtime (CLR) on Windows and Mono runtime on Linux and OSX. Python for .NET provides a powerful application scripting tool for .NET developers. Using this package you can script .NET applications or build entire applications in Python, using .NET services and components written in any language that targets the CLR (C#, VB.NET, F#, C++/CLI).
+Python for .NET (`pythonnet`) 是一个包，它使 Python 程序员几乎无缝地集成了 Windows 上的 .NET 4.0+ 公共语言运行时 (CLR) 以及 Linux 和 OSX 上的 Mono 运行时。Python for .NET 为 .NET 开发人员提供了一个强大的应用程序脚本工具。使用这个包，您可以让 .NET 应用程序使用脚本，或者使用 .NET 服务和以 CLR (C#，VB.NET，F#，C++ /CLI) 为目标的任何语言编写的组件通过 Python 构建整个应用程序。
 
-Note that this package does not implement Python as a first-class CLR language - it does not produce managed code (IL) from Python code. Rather, it is an integration of the CPython engine with the .NET or Mono runtime. This approach allows you to use CLR services and continue to use existing Python code and C-API extensions while maintaining native execution speeds for Python code. If you are interested in a pure managed-code implementation of the Python language, you should check out the [IronPython](http://www.ironpython.com/) project, which is in active development.
+注意，这个包没有将 Python 实现为一流的 CLR 语言——它没有从 Python 代码生成托管代码 (IL)。相反，它将 CPython 引擎与 .NET 或 Mono 运行时集成。这种方法允许您使用 CLR 服务并继续使用现有的 Python 代码和 C-API 扩展，同时维护 Python 代码的本机执行速度。如果您对 Python 语言的纯托管代码实现感兴趣，您应该查看 [IronPython](http://www.ironpython.com/) 项目，该项目正在积极开发中。
 
-Python for .NET is currently compatible and tested with Python releases `2.7`, `3.3`, `3.4`, `3.5`, and `3.6`. Current releases are available at the [Python for .NET website](http://pythonnet.github.io/). To subscribe to the [Python for .NET mailing list](http://mail.python.org/mailman/listinfo/pythondotnet) or read the [online archives](http://mail.python.org/pipermail/pythondotnet/) of the list, see the [mailing list information](http://mail.python.org/mailman/listinfo/pythondotnet) page. Use the [Python for .NET issue tracker](http://github.com/pythonnet/pythonnet/issues) to report issues.
+Python for .NET 目前兼容 Python 发行版 `2.7`, `3.3`, `3.4`, `3.5` 和 `3.6`。当前版本可以在 [Python for .NET 网站](http://pythonnet.github.io/)上找到。要订阅 [Python for .NET 邮件列表](http://mail.python.org/mailman/listinfo/pythondotnet)或阅读列表的[在线档案](http://mail.python.org/pipermail/pythondotnet/)，查看[邮件列表信息](http://mail.python.org/mailman/listinfo/pythondotnet)页面。使用 [Python for .NET 问题跟踪器](http://github.com/pythonnet/pythonnet/issues)来报告问题。
 
-- This page provides a detailed overview of Python for .NET, as well as some basic usage examples. Many other examples can be found in the demos and unit tests for the package.
-- Checkout the PythonNet code from github.
-- Download releases for various versions of Python and CLR.
+- 本页面提供了 Python for .NET 的详细概述，以及一些基本的使用示例。在包的演示和单元测试中可以找到许多其他的例子。
+- 从 github 检出 PythonNet 代码。
+- 下载各种版本的 Python 和 CLR 的发行版。
 
-## Installation
+## 安装
 
-Python for .NET is available as a source release on [GitHub](https://github.com/pythonnet/pythonnet/releases) and as a binary wheel distribution for all supported versions of Python and the common language runtime from the [Python Package Index](https://pypi.python.org/pypi/pythonnet).
+Python for .NET 可以作为 [GitHub](https://github.com/pythonnet/pythonnet/releases) 上的源代码版本使用，也可以作为 [Python Package Index](https://pypi.python.org/pypi/pythonnet) 中所有受支持的 Python 版本和公共语言运行时的二进制分发版使用。
 
-The source release is a self-contained "private" assembly. Just unzip the package wherever you want it, cd to that directory, build the solution `python setup.py build_ext --inplace`. Once you start up Python or IPython interpreter in this directory or append this directory to `sys.path`, then after `import clr` statement .NET assemblies can be used. You can also run `nPython.exe` (`mono nPython.exe` on `*nix`) to check how python can be embedded in console .NET application. Note that the source release does not include a copy of the CPython runtime, so you will need to have installed Python on your machine before using the source release.
+源版本是一个自包含的 “私有” 程序集。只需将包解压缩到您想要的任何位置，cd 到该目录，构建解决方案 `python setup.py build_ext --inplace`。一旦在此目录中启动 Python 或 IPython 解释器或将此目录附加到 `sys.path`，那么在 `import clr` 语句之后就可以使用 .NET 程序集了。你也可以运行 `nPython.exe` (`mono nPython.exe` on `*nix`) 来检查python如何嵌入到 .NET 控制台应用程序中。注意，源版本不包含 CPython 运行时的副本，所以在使用源版本之前，您需要在您的机器上安装Python。
 
-**Running on Linux/Mono**: Unit testing shows that PythonNet will run under [Mono](http://www.go-mono.com/), though the Mono runtime is less supported so there still may be problems.
+**在 Linux/Mono 上运行**: 单元测试显示 PythonNet 可以在 [Mono](http://www.go-mono.com/) 下运行，但是 Mono 运行时缺乏支持，所以仍然可能存在问题。
 
-## Getting Started
+## 入门指南
 
 A key goal for this project has been that Python for .NET should "work just the way you'd expect in Python", except for cases that are .NET specific (in which case the goal is to work "just the way you'd expect in C#"). In addition, with the IronPython project having established a community, it is my goal that code written for IronPython run without modification under Python for .NET.
 
@@ -26,16 +26,16 @@ If you already know Python, you can probably finish this readme and then refer t
 
 A good way to start is to interactively explore .NET usage in python interpreter by following along with the examples in this document. If you get stuck, there are also a number of demos and unit tests located in the source directory of the distribution that can be helpful as examples.
 
-## Importing Modules
+## 模块导入
 
-Python for .NET allows CLR namespaces to be treated essentially as Python packages.
+Python for .NET 使 CLR 命名空间本质上可以被当作 Python 包。
 
 ```py
 from System import String
 from System.Collections import *
 ```
 
-Types from any loaded assembly may be imported and used in this manner. To load an assembly, use the `AddReference` function in the `clr` module:
+可以以这种方式导入和使用来自任何加载程序集的类型。要加载程序集，请使用 `clr` 模块中的 `AddReference` 函数:
 
 ```py
 import clr
@@ -43,13 +43,13 @@ clr.AddReference("System.Windows.Forms")
 from System.Windows.Forms import Form
 ```
 
-**Note** Earlier releases of Python for .NET relied on "implicit loading" to support automatic loading of assemblies whose names corresponded to an imported namespace. Implicit loading still works for backward compatibility, but will be removed in a future release so it is recommended to use the `clr.AddReference` method.
+**注意** 早期版本的 Python for .NET 依赖于 “隐式加载” 来支持程序集的自动加载，这些程序集的名称对应于导入的名称空间。为了向后兼容，隐式加载仍然适用，但是在将来的版本中将被删除，因此建议使用 `clr.AddReference` 方法。
 
-Python for .NET uses the PYTHONPATH (sys.path) to look for assemblies to load, in addition to the usual application base and the GAC. To ensure that you can implicitly import an assembly, put the directory containing the assembly in `sys.path`.
+除了通常的应用程序库和 GAC 之外，Python for .NET 还使用 PYTHONPATH (sys.path) 来查找要加载的程序集。要确保可以隐式导入程序集，请将包含程序集的目录放在 `sys.path` 中。
 
-## Using Classes
+## 使用类
 
-Python for .NET allows you to use any non-private classes, structs, interfaces, enums or delegates from Python. To create an instance of a managed class, you use the standard instantiation syntax, passing a set of arguments that match one of its public constructors:
+Python for .NET 使你可以使用来自 Python 的任何非私有类、结构、接口、枚举或委托。要创建托管类的实例，可以使用标准实例化语法，传递一组匹配托管类的其中一个公共构造函数的参数:
 
 ```py
 from System.Drawing import Point
@@ -57,7 +57,7 @@ from System.Drawing import Point
 p = Point(5, 5)
 ```
 
-In most cases, Python for .NET can determine the correct constructor to call automatically based on the arguments. In some cases, it may be necessary to call a particular overloaded constructor, which is supported by a special `__overloads__` attribute, which will soon be deprecated in favor of iPy compatible "Overloads", on a class:
+在大多数情况下，Python for .NET 可以根据参数自动确定要调用的正确构造函数。在某些情况下，可能需要在类上调用一个特殊的重载构造函数，该构造函数由一个特殊的 `__overloads__` 特性支持，该属性将很快被弃用，转而支持与 iPy 兼容的 "重载":
 
 ```py
 from System import String, Char, Int32
@@ -66,9 +66,9 @@ s = String.Overloads[Char, Int32]('A', 10)
 s = String.__overloads[__Char, Int32]('A', 10)
 ```
 
-## Using Generics
+## 使用泛型
 
-Pythonnet also supports generic types. A generic type must be bound to create a concrete type before it can be instantiated. Generic types support the subscript syntax to create bound types:
+Pythonnet 还支持泛型类型。在实例化泛型类型之前，必须绑定泛型类型以创建具体类型。泛型类型支持下标语法来创建绑定类型:
 
 ```py
 from System.Collections.Generic import Dictionary
@@ -79,7 +79,7 @@ dict2 = Dictionary[String, Int32]()
 dict3 = Dictionary[String, Type]()
 ```
 
-When you pass a list of types using the subscript syntax, you can also pass a subset of Python types that directly correspond to .NET types:
+当使用下标语法传递类型列表时，还可以传递与 .NET 类型直接对应的Python 类型子集:
 
 ```py
 dict1 = Dictionary[str, str]()
@@ -87,13 +87,13 @@ dict2 = Dictionary[str, int]()
 dict3 = Dictionary[str, Decimal]()
 ```
 
-This shorthand also works when explicitly selecting generic methods or specific versions of overloaded methods and constructors (explained later).
+当显式选择泛型方法或特定版本的重载方法和构造函数时，这种简写也可以工作 (稍后解释)。
 
 You can also subclass managed classes in Python, though members of the Python subclass are not visible to .NET code. See the `helloform.py` file in the `/demo` directory of the distribution for a simple Windows Forms example that demonstrates subclassing a managed class.
 
-## Fields And Properties
+## 字段和属性
 
-You can get and set fields and properties of CLR objects just as if they were regular attributes:
+您可以获取和设置 CLR 对象的字段和属性，就像它们是常规属性一样:
 
 ```py
 from System import Environment
@@ -102,9 +102,9 @@ name = Environment.MachineName
 Environment.ExitCode = 1
 ```
 
-## Using Indexers
+## 使用索引器
 
-If a managed object implements one or more indexers, you can call the indexer using standard Python indexing syntax:
+如果托管对象实现了一个或多个索引器，则可以使用标准 Python 索引语法调用索引器:
 
 ```py
 from System.Collections import Hashtable
@@ -113,17 +113,17 @@ table = Hashtable()
 table["key 1"] = "value 1"
 ```
 
-Overloaded indexers are supported, using the same notation one would use in C#:
+支持重载索引器，使用与 C# 相同的表示法:
 
-```cs
+```py
 items[0, 2]
 
 items[0, 2, 3]
 ```
 
-## Using Methods
+## 使用方法
 
-Methods of CLR objects behave generally like normal Python methods. Static methods may be called either through the class or through an instance of the class. All public and protected methods of CLR objects are accessible to Python:
+CLR 对象方法的行为类似于普通的 Python 方法。静态方法可以通过类调用，也可以通过类的实例调用。Python 可以访问 CLR 对象的所有公共和受保护的方法:
 
 ```py
 from System import Environment
@@ -145,7 +145,7 @@ print(Environment.GetFolderPath.__doc__)
 help(Environment)
 ```
 
-## Overloaded and Generic Methods
+## 重载和泛型方法
 
 While Python for .NET will generally be able to figure out the right version of an overloaded method to call automatically, there are cases where it is desirable to select a particular method overload explicitly.
 
@@ -159,14 +159,14 @@ Console.WriteLine.Overloads[str]("true")
 Console.WriteLine.__overloads[__int](42)
 ```
 
-Similarly, generic methods may be bound at runtime using the subscript syntax directly on the method:
+类似地，可以在运行时使用下标语法直接在方法上绑定泛型方法:
 
 ```py
 someobject.SomeGenericMethod[int](10)
 someobject.SomeGenericMethod[str]("10")
 ```
 
-## Delegates And Events
+## 委托和事件
 
 Delegates defined in managed code can be implemented in Python. A delegate type can be instantiated and passed a callable Python object to get a delegate instance. The resulting delegate instance is a true managed delegate that will invoke the given Python callable when it is called:
 
@@ -207,7 +207,7 @@ object.SomeEvent -= handler
 result = object.SomeEvent(...)
 ```
 
-## Exception Handling
+## 异常处理
 
 You can raise and catch managed exceptions just the same as you would pure-Python exceptions:
 
@@ -221,9 +221,9 @@ except NullReferenceException as e:
     print(e.Source)
 ```
 
-## Using Arrays
+## 使用数组
 
-The type `System.Array` supports the subscript syntax in order to make it easy to create managed arrays from Python:
+类型 `System.Array` 支持下标语法，以便在 Python 中轻松创建托管数组:
 
 ```py
 from System import Array
@@ -231,7 +231,7 @@ from System import Array
 myarray = Array[int](10)
 ```
 
-Managed arrays support the standard Python sequence protocols:
+托管数组支持标准 Python 序列协议:
 
 ```py
 items = SomeObject.GetArray()
@@ -251,7 +251,7 @@ l = len(items)
 test = v in items
 ```
 
-Multidimensional arrays support indexing using the same notation one would use in C#:
+多维数组支持使用与 C# 中使用的表示法相同的方法进行索引:
 
 ```py
 items[0, 2]
@@ -259,7 +259,7 @@ items[0, 2]
 items[0, 2, 3]
 ```
 
-## Using Collections
+## 使用集合
 
 Managed arrays and managed objects that implement the IEnumerable interface can be iterated over using the standard iteration Python idioms:
 
@@ -270,13 +270,13 @@ for item in domain.GetAssemblies():
     name = item.GetName()
 ```
 
-## Using COM Components
+## 使用 COM 组件
 
 Using Microsoft-provided tools such as `aximp.exe` and `tlbimp.exe`, it is possible to generate managed wrappers for COM libraries. After generating such a wrapper, you can use the libraries from Python just like any other managed code.
 
 Note: currently you need to put the generated wrappers in the GAC, in the PythonNet assembly directory or on the PYTHONPATH in order to load them.
 
-## Type Conversion
+## 类型转换
 
 Type conversion under Python for .NET is fairly straightforward - most elemental Python types (string, int, long, etc.) convert automatically to compatible managed equivalents (String, Int32, etc.) and vice-versa. Note that all strings returned from the CLR are returned as unicode.
 
@@ -334,7 +334,7 @@ This is the same thing, just the manifestation is a little different in Python. 
 
 Python 运行时程序集定义了许多公共类，它们提供 Python C-API 所提供功能的子集。
 
-这些了包括 PyObject, PyList, PyDict, PyTuple, 等等。你可以在 "Console.csproj" 项目中回顾 nPython.exe 源代码，它是在 .NET 控制台应用中嵌入 CPython 的例子。有关新的简化嵌入 API，请参阅 GitHub README 页面:
+这些包括 PyObject, PyList, PyDict, PyTuple, 等等。你可以在 "Console.csproj" 项目中回顾 nPython.exe 源代码，它是在 .NET 控制台应用中嵌入 CPython 的例子。有关新的简化嵌入 API，请参阅 GitHub README 页面:
 
 [README.md](https://github.com/pythonnet/pythonnet/blob/master/README.md)
 
@@ -365,9 +365,9 @@ using (Py.GIL())
 }
 ```
 
-AcquireLock 和 ReleaseLock 方法是对 Python API 中非托管的 `PyGILState_Ensure` 和 `PyGILState_Release` 函数的简单封装，所以这些 API 的文档适用于托管版本。
+AcquireLock 和 ReleaseLock 方法是对 Python API 中的非托管函数 `PyGILState_Ensure` 和 `PyGILState_Release` 的简单封装，所以这些 API 的文档适用于托管版本。
 
-## Passing C# Objects to the Python Engine
+## 将 C# 对象传递给 Python 引擎
 
 本节演示如何将 C# 对象传递给 Python 运行时。示例使用下面的 `Person` 类:
 
