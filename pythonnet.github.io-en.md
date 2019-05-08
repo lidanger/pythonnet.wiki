@@ -304,7 +304,7 @@ In Python however, "everything's a reference", and there is really no spelling o
 
 The rule in Python is essentially:
 
-`the result of any attribute or item access is a boxed value`
+> the result of any attribute or item access is a boxed value
 
 and that can be important in how you approach your code.
 
