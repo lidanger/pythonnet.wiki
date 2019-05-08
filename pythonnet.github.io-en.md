@@ -4,7 +4,7 @@ Python for .NET (`pythonnet`) is a package that gives Python programmers nearly 
 
 Note that this package does not implement Python as a first-class CLR language - it does not produce managed code (IL) from Python code. Rather, it is an integration of the CPython engine with the .NET or Mono runtime. This approach allows you to use CLR services and continue to use existing Python code and C-API extensions while maintaining native execution speeds for Python code. If you are interested in a pure managed-code implementation of the Python language, you should check out the [IronPython](http://www.ironpython.com/) project, which is in active development.
 
-Python for .NET is currently compatible and tested with Python releases 2.7, 3.3, 3.4, 3.5, and 3.6. Current releases are available at the [Python for .NET website](http://pythonnet.github.io/). To subscribe to the [Python for .NET mailing list](http://mail.python.org/mailman/listinfo/pythondotnet) or read the [online archives](http://mail.python.org/pipermail/pythondotnet/) of the list, see the [mailing list information](http://mail.python.org/mailman/listinfo/pythondotnet) page. Use the [Python for .NET issue tracker](http://github.com/pythonnet/pythonnet/issues) to report issues.
+Python for .NET is currently compatible and tested with Python releases `2.7`, `3.3`, `3.4`, `3.5`, and `3.6`. Current releases are available at the [Python for .NET website](http://pythonnet.github.io/). To subscribe to the [Python for .NET mailing list](http://mail.python.org/mailman/listinfo/pythondotnet) or read the [online archives](http://mail.python.org/pipermail/pythondotnet/) of the list, see the [mailing list information](http://mail.python.org/mailman/listinfo/pythondotnet) page. Use the [Python for .NET issue tracker](http://github.com/pythonnet/pythonnet/issues) to report issues.
 
 - This page provides a detailed overview of Python for .NET, as well as some basic usage examples. Many other examples can be found in the demos and unit tests for the package.
 - Checkout the PythonNet code from github.
@@ -111,7 +111,11 @@ from System.Collections import Hashtable
 
 table = Hashtable()
 table["key 1"] = "value 1"
+```
+
 Overloaded indexers are supported, using the same notation one would use in C#:
+
+```cs
 items[0, 2]
 
 items[0, 2, 3]
@@ -131,7 +135,7 @@ It is also possible to call managed methods `unbound` (passing the instance as t
 
 **Note** There is one caveat related to calling unbound methods: it is possible for a managed class to declare a static method and an instance method with the same name. Since it is not possible for the runtime to know the intent when such a method is called unbound, the static method will always be called.
 
-The docstring of CLR a method (doc) can be used to view the signature of the method, including overloads if the CLR method is overloaded. You can also use the Python `help` method to inspect a managed class:
+The docstring of CLR a method (`doc`) can be used to view the signature of the method, including overloads if the CLR method is overloaded. You can also use the Python `help` method to inspect a managed class:
 
 ```py
 from System import Environment
@@ -270,7 +274,7 @@ for item in domain.GetAssemblies():
 
 Using Microsoft-provided tools such as `aximp.exe` and `tlbimp.exe`, it is possible to generate managed wrappers for COM libraries. After generating such a wrapper, you can use the libraries from Python just like any other managed code.
 
-Note: currently you need to put the generated wrappers in the **GAC**, in the PythonNet assembly directory or on the PYTHONPATH in order to load them.
+Note: currently you need to put the generated wrappers in the GAC, in the PythonNet assembly directory or on the PYTHONPATH in order to load them.
 
 ## Type Conversion
 
@@ -336,9 +340,10 @@ These classes include PyObject, PyList, PyDict, PyTuple, etc. You can review the
 
 At a very high level, to embed Python in your application you will need to:
 
-Reference Python.Runtime.dll in your build environment
-Call PythonEngine.Intialize() to initialize Python
-Call PythonEngine.ImportModule(name) to import a module
+- Reference Python.Runtime.dll in your build environment
+- Call PythonEngine.Intialize() to initialize Python
+- Call PythonEngine.ImportModule(name) to import a module
+
 The module you import can either start working with your managed app environment at the time its imported, or you can explicitly lookup and call objects in a module you import.
 
 For general-purpose information on embedding Python in applications, use www.python.org or Google to find (C) examples. Because Python for .NET is so closely integrated with the managed environment, you will generally be better off importing a module and deferring to Python code as early as possible rather than writing a lot of managed embedding code.
