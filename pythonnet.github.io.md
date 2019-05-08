@@ -328,35 +328,35 @@ This is not unlike some of the cases you can find in C# where you have to know a
 
 This is the same thing, just the manifestation is a little different in Python. See the .NET documentation for more details on boxing and the differences between value types and reference types.
 
-## Embedding Python
+## 嵌入 Python
 
-**Note**: because Python code running under Python for .NET is inherently unverifiable, it runs totally under the radar of the security infrastructure of the CLR so you should restrict use of the Python assembly to trusted code.
+**注意**: 因为在 Python for .NET 中运行的 Python 代码本质上是不可验证的，它完全在 CLR 的安全设施监视下运行，因此您应该将对 Python 程序集的使用限制为受信任的代码。
 
-The Python runtime assembly defines a number of public classes that provide a subset of the functionality provided by the Python C-API.
+Python 运行时程序集定义了许多公共类，它们提供 Python C-API 所提供功能的子集。
 
-These classes include PyObject, PyList, PyDict, PyTuple, etc. You can review the nPython.exe source code in in "Console.csproj" project for example of embedding CPython in console .NET app. Please refer to this README GitHub page for new simplified embedding API:
+这些了包括 PyObject, PyList, PyDict, PyTuple, 等等。你可以在 "Console.csproj" 项目中回顾 nPython.exe 源代码，它是在 .NET 控制台应用中嵌入 CPython 的例子。有关新的简化嵌入 API，请参阅 GitHub README 页面:
 
 [README.md](https://github.com/pythonnet/pythonnet/blob/master/README.md)
 
-At a very high level, to embed Python in your application you will need to:
+在非常高的级别上，要将 Python 嵌入到应用程序中，您需要这样做:
 
-- Reference Python.Runtime.dll in your build environment
-- Call PythonEngine.Intialize() to initialize Python
-- Call PythonEngine.ImportModule(name) to import a module
+- 在构建环境中引用 Python.Runtime.dll
+- 调用 PythonEngine.Intialize() 来初始化 Python
+- 调用 PythonEngine.ImportModule(name) 来加载模块
 
-The module you import can either start working with your managed app environment at the time its imported, or you can explicitly lookup and call objects in a module you import.
+导入的模块可以在导入时就开始与托管应用程序环境一起工作，否则的话，你也可以显式地查找和调用导入模块中的对象。
 
-For general-purpose information on embedding Python in applications, use www.python.org or Google to find (C) examples. Because Python for .NET is so closely integrated with the managed environment, you will generally be better off importing a module and deferring to Python code as early as possible rather than writing a lot of managed embedding code.
+有关在应用程序中嵌入 Python 的通用信息，请使用 www.python.org 或谷歌查找(C)示例。因为 Python for .NET 与托管环境紧密集成，所以通常最好导入模块并尽早遵从Python代码，而不是编写大量托管嵌入代码。
 
-**Important Note for embedders**: Python is not free-threaded and uses a global interpreter lock to allow multi-threaded applications to interact safely with the Python interpreter. Much more information about this is available in the Python C-API documentation on the www.python.org Website.
+**对嵌入用户的重要提示**: Python 不是线程自由的，它使用一个全局解释器锁来确保多线程应用程序与 Python 安全交互。有关这方面的更多信息可以在 www.python.org 网站的 Python C-API 文档中找到。
 
-When embedding Python in a managed application, you have to manage the GIL in just the same way you would when embedding Python in a C or C++ application.
+在托管应用程序中嵌入 Python 时，必须像在 C 或 C++ 应用程序中嵌入 Python 那样管理 GIL。
 
-Before interacting with any of the objects or APIs provided by the Python.Runtime namespace, calling code must have acquired the Python global interpreter lock by calling the `PythonEngine.AcquireLock` method. The only exception to this rule is the `PythonEngine.Initialize` method, which may be called at startup without having acquired the GIL.
+在与 Python.Runtime 命名空间提供的任何对象或 api 交互之前，调用代码必须通过调用 `PythonEngine.AcquireLock` 方法获得 Python 全局解释器锁。这条规则的唯一例外是 `PythonEngine.Initialize` 方法，它可以在启动时调用，而不需要获取 GIL。
 
-When finished using Python APIs, managed code must call a corresponding `PythonEngine.ReleaseLock` to release the GIL and allow other threads to use Python.
+使用完 Python API 后，托管代码必须调用对应的 `PythonEngine.ReleaseLock` 来释放 GIL 并允许其他线程使用 Python。
 
-A `using` statement may be used to acquire and release the GIL:
+必须使用 `using` 语句来获取和释放 GIL:
 
 ```cs
 using (Py.GIL())
@@ -365,11 +365,11 @@ using (Py.GIL())
 }
 ```
 
-The AcquireLock and ReleaseLock methods are thin wrappers over the unmanaged `PyGILState_Ensure` and `PyGILState_Release` functions from the Python API, and the documentation for those APIs applies to the managed versions.
+AcquireLock 和 ReleaseLock 方法是对 Python API 中非托管的 `PyGILState_Ensure` 和 `PyGILState_Release` 函数的简单封装，所以这些 API 的文档适用于托管版本。
 
 ## Passing C# Objects to the Python Engine
 
-This section demonstrates how to pass a C# object to the Python runtime. The example uses the following `Person` class:
+本节演示如何将 C# 对象传递给 Python 运行时。示例使用下面的 `Person` 类:
 
 ```cs
 public class Person
@@ -385,7 +385,7 @@ public class Person
 }
 ```
 
-In order to pass a C# object to the Python runtime, it must be converted to a `PyObject`. This is done using the `ToPython()` extension method. The `PyObject` may then be set as a variable in a `PyScope`. Code executed from the scope will have access to the variable:
+为了将 C# 对象传递给 Python 运行时，必须将其转换为 `PyObject`。这是使用 `ToPython()` 扩展方法完成的。然后可以将 `PyObject` 设置为 `PyScope` 中的一个变量。从作用域执行的代码将有权访问这个变量:
 
 ```cs
 // create a person object
@@ -410,11 +410,11 @@ using (Py.GIL())
 }
 ```
 
-## License
+## 许可证
 
-Python for .NET is released under the open source MIT License. A copy of the license is included in the distribution, or you can find a copy of the [license online](http://pythonnet.github.io/LICENSE).
+Python for .NET 基于开源 MIT 许可证发布。许可证的副本包含在发行版中，或者你也可以找到 [license online](http://pythonnet.github.io/LICENSE) 的副本。
 
-Some distributions of this package include a copy of the C Python dlls and standard library, which are covered by the [Python license](http://www.python.org/license.html).
+这个包的一些发行版包括 C Python 动态库和标准库的副本，它们由 [Python license](http://www.python.org/license.html) 许可。
 
 ----
 From: http://pythonnet.github.io/

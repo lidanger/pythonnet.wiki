@@ -1,27 +1,27 @@
-Welcome to the Python.NET Wiki!
+欢迎来到 Python.NET Wiki!
 
-This home page just contains links to the following articles:
+这个主页面只包含下列文章的链接:
 
-1. [Installation](https://github.com/pythonnet/pythonnet/wiki/Installation)
+1. [安装](https://github.com/lidanger/pythonnet/wiki/Installation)
 
-2. [FAQ on StackOverflow](http://stackoverflow.com/questions/tagged/python.net?sort=votes)
+2. [StackOverflow 上的常见问题解答](http://stackoverflow.com/questions/tagged/python.net?sort=votes)
 
-3. [Troubleshooting on Windows, Linux, and OSX](https://github.com/pythonnet/pythonnet/wiki/Troubleshooting-on-Windows,-Linux,-and-OSX)
+3. [Windows, Linux, 和 OSX 上的故障排除](https://github.com/lidanger/pythonnet/wiki/Troubleshooting-on-Windows,-Linux,-and-OSX)
 
-4. [Projects using Python.NET](https://github.com/pythonnet/pythonnet/wiki/Projects-using-pythonnet)
+4. [使用 Python.NET 的项目](https://github.com/lidanger/pythonnet/wiki/Projects-using-pythonnet)
 
-5. Tutorials:
-  - [short](https://github.com/pythonnet/pythonnet/blob/master/README.md) 
-  - [extended](http://pythonnet.github.io)
-  - [call dynamic library](https://github.com/pythonnet/pythonnet/wiki/How-do-call-dynamic-library)
-  - [customizing interop](https://github.com/pythonnet/pythonnet/wiki/Customizing-interop)
+5. 教程:
+  - [简明教程](https://github.com/pythonnet/pythonnet/blob/master/README.md) 
+  - [扩展教程](https://github.com/lidanger/pythonnet/wiki/pythonnet.github.io)
+  - [调用动态库](https://github.com/pythonnet/pythonnet/wiki/How-do-call-dynamic-library)
+  - [定制互操作](https://github.com/pythonnet/pythonnet/wiki/Customizing-interop)
 
-6. [Development Guidelines](https://github.com/pythonnet/pythonnet/wiki/Development-Guidelines)
+6. [开发指南](https://github.com/lidanger/pythonnet/wiki/Development-Guidelines)
 
-7. Using Python.NET with F#:
-  - [Calling NLTK from F# Using PythonNet](http://www.andrewmolney.name/category/2015/11/15/fsharp-pythonnet.html)
-  - [Having Fun with Computation Expressions](https://yaaf.de/blog/post/2016-05-28/Having%20Fun%20with%20Computation%20Expressions)
+7. 在 F# 中使用 Python.NET:
+  - [使用 PythonNet 从 F# 中调用 NLTK](http://www.andrewmolney.name/category/2015/11/15/fsharp-pythonnet.html)
+  - [享受计算表达式的乐趣](https://yaaf.de/blog/post/2016-05-28/Having%20Fun%20with%20Computation%20Expressions)
 
-8. [Debugging scenarios with Python.NET and Visual Studio (PTVS)](https://github.com/pythonnet/pythonnet/wiki/Various-debugging-scenarios-of-embedded-CPython)
+8. [使用 Python.NET and Visual Studio (PTVS) 的调试场景](https://github.com/lidanger/pythonnet/wiki/Various-debugging-scenarios-of-embedded-CPython)
 
-9. Related projects
+9. 相关项目
