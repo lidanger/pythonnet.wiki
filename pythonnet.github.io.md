@@ -14,17 +14,17 @@ Python for .NET 目前兼容 Python 发行版 `2.7`, `3.3`, `3.4`, `3.5` 和 `3.
 
 Python for .NET 可以作为 [GitHub](https://github.com/pythonnet/pythonnet/releases) 上的源代码版本使用，也可以作为 [Python Package Index](https://pypi.python.org/pypi/pythonnet) 中所有受支持的 Python 版本和公共语言运行时的二进制分发版使用。
 
-源版本是一个自包含的 “私有” 程序集。只需将包解压缩到您想要的任何位置，cd 到该目录，构建解决方案 `python setup.py build_ext --inplace`。一旦在此目录中启动 Python 或 IPython 解释器或将此目录附加到 `sys.path`，那么在 `import clr` 语句之后就可以使用 .NET 程序集了。你也可以运行 `nPython.exe` (`mono nPython.exe` on `*nix`) 来检查python如何嵌入到 .NET 控制台应用程序中。注意，源版本不包含 CPython 运行时的副本，所以在使用源版本之前，您需要在您的机器上安装Python。
+源版本是一个自包含的 “私有” 程序集。只需将包解压缩到您想要的任何位置，cd 到该目录，构建解决方案 `python setup.py build_ext --inplace`。一旦在此目录中启动 Python 或 IPython 解释器或将此目录附加到 `sys.path`，那么在 `import clr` 语句之后就可以使用 .NET 程序集了。你也可以运行 `nPython.exe` (在 `*nix` 上为 `mono nPython.exe`) 来查看Python 是如何嵌入到 .NET 控制台应用程序中的。注意，源版本不包含 CPython 运行时的副本，所以在使用源版本之前，您需要在您的机器上安装Python。
 
 **在 Linux/Mono 上运行**: 单元测试显示 PythonNet 可以在 [Mono](http://www.go-mono.com/) 下运行，但是 Mono 运行时缺乏支持，所以仍然可能存在问题。
 
 ## 入门指南
 
-A key goal for this project has been that Python for .NET should "work just the way you'd expect in Python", except for cases that are .NET specific (in which case the goal is to work "just the way you'd expect in C#"). In addition, with the IronPython project having established a community, it is my goal that code written for IronPython run without modification under Python for .NET.
+这个项目的一个关键目标是，Python for .NET 应该 “按照你在 Python 中期望的方式工作”，除了特定于 .NET 的情况(在这种情况下，目标是 “按照您在 C# 中期望的方式工作”)。此外，随着IronPython 项目已经建立了一个社区，我的目标是让为 IronPython 编写的代码可以在 Python for .NET 下运行而无需修改。
 
-If you already know Python, you can probably finish this readme and then refer to .NET docs to figure out anything you need to do. Conversely if you are familiar with C# or another .NET language, you probably just need to pick up one of the many good Python books or read the Python tutorial online to get started.
+如果您已经了解 Python，那么您可以完成这篇自述，然后参考 .NET 文档来找出您需要做的任何事情。相反，如果你熟悉 C# 或其他 .NET 语言，那么您可能只需要从许多优秀的 Python 书籍中挑选一本，或者在线阅读 Python 教程就可以开始了。
 
-A good way to start is to interactively explore .NET usage in python interpreter by following along with the examples in this document. If you get stuck, there are also a number of demos and unit tests located in the source directory of the distribution that can be helpful as examples.
+一种好的开始方法是通过跟随本文档中的示例交互式地探索 .NET 在python 解释器中的用法。如果您卡住了，在发行版的源目录中还有许多演示和单元测试，可以作为示例使用。
 
 ## 模块导入
 
@@ -89,7 +89,7 @@ dict3 = Dictionary[str, Decimal]()
 
 当显式选择泛型方法或特定版本的重载方法和构造函数时，这种简写也可以工作 (稍后解释)。
 
-You can also subclass managed classes in Python, though members of the Python subclass are not visible to .NET code. See the `helloform.py` file in the `/demo` directory of the distribution for a simple Windows Forms example that demonstrates subclassing a managed class.
+您还可以在 Python 中子类化托管类，尽管 Python 子类的成员对 .NET 代码是不可见的。查看分发版 `/demo` 目录中的 `helloform.py` 文件，获取一个演示托管类的子类化的简单 Windows Form 示例。
 
 ## 字段和属性
 
@@ -131,11 +131,11 @@ from System import Environment
 drives = Environment.GetLogicalDrives()
 ```
 
-It is also possible to call managed methods `unbound` (passing the instance as the first argument) just as with Python methods. This is most often used to explicitly call methods of a base class.
+也可以像使用 Python 方法一样调用托管方法 `unbound` (将实例作为第一个参数传递)。这通常用于显式调用基类的方法。
 
-**Note** There is one caveat related to calling unbound methods: it is possible for a managed class to declare a static method and an instance method with the same name. Since it is not possible for the runtime to know the intent when such a method is called unbound, the static method will always be called.
+**注意** 有一个警告与调用 unbound 方法有关: 托管类可以声明具有相同名称的静态方法和实例方法。由于在调用未绑定方法时，运行时不可能知道你的意图，所以总是会调用静态方法。
 
-The docstring of CLR a method (`doc`) can be used to view the signature of the method, including overloads if the CLR method is overloaded. You can also use the Python `help` method to inspect a managed class:
+可以使用 CLR 方法的 docstring (`doc`) 查看方法的签名，包括对 CLR 方法时的重载。你还可以使用 Python `help` 方法来检查托管类:
 
 ```py
 from System import Environment
@@ -147,9 +147,9 @@ help(Environment)
 
 ## 重载和泛型方法
 
-While Python for .NET will generally be able to figure out the right version of an overloaded method to call automatically, there are cases where it is desirable to select a particular method overload explicitly.
+虽然 Python for .NET 通常能够自动找出要调用的重载方法的正确版本，但是在某些情况下，需要显式地选择特定的方法重载。
 
-Methods of CLR objects have an `__overloads__`, which will soon be deprecated in favor of iPy compatible Overloads, attribute that can be used for this purpose:
+CLR 对象的方法有一个可用于此目的的 `_overloads__` 特性，但它很快就会被弃用，转而支持与 iPy 兼容的重载:
 
 ```py
 from System import Console
@@ -168,20 +168,20 @@ someobject.SomeGenericMethod[str]("10")
 
 ## 委托和事件
 
-Delegates defined in managed code can be implemented in Python. A delegate type can be instantiated and passed a callable Python object to get a delegate instance. The resulting delegate instance is a true managed delegate that will invoke the given Python callable when it is called:
+托管代码中定义的委托可以在 Python 实现。可以实例化委托类型并传递可调用的 Python 对象来获取委托实例。带来的委托实例是一个真正的托管委托，当它被调用时，将调用给定的 Python 可调用对象:
 
 ```py
 def my_handler(source, args):
     print('my_handler called!')
 
-# instantiate a delegate
+# 实例化一个委托
 d = AssemblyLoadEventHandler(my_handler)
 
-# use it as an event handler
+# 将它用作事件处理程序
 AppDomain.CurrentDomain.AssemblyLoad += d
 ```
 
-Multicast delegates can be implemented by adding more callable objects to a delegate instance:
+多播委托可以通过向委托实例添加更多可调用对象来实现:
 
 ```py
 d += self.method1
@@ -189,27 +189,27 @@ d += self.method2
 d()
 ```
 
-Events are treated as first-class objects in Python, and behave in many ways like methods. Python callbacks can be registered with event attributes, and an event can be called to fire the event.
+在 Python 中，事件被视为一类对象，其行为在很多方面类似于方法。Python 回调可以通过事件特性注册，也可以调用事件来触发事件。
 
-Note that events support a convenience spelling similar to that used in C#. You do not need to pass an explicitly instantiated delegate instance to an event (though you can if you want). Events support the `+=` and `-=` operators in a way very similar to the C# idiom:
+注意，事件支持类似于 C# 中使用的方便拼写。您不需要将显式实例化的委托实例传递给事件 (尽管如果需要，可以这样做)。事件支持 `+=` 和 `-=` 操作符，这与 C# 习惯用法非常相似:
 
 ```py
 def handler(source, args):
     print('my_handler called!')
 
-# register event handler
+# 注册事件处理程序
 object.SomeEvent += handler
 
-# unregister event handler
+# 注销事件处理程序
 object.SomeEvent -= handler
 
-# fire the event
+# 触发事件
 result = object.SomeEvent(...)
 ```
 
 ## 异常处理
 
-You can raise and catch managed exceptions just the same as you would pure-Python exceptions:
+你可以像处理纯 Python 异常一样引发和捕获托管异常:
 
 ```py
 from System import NullReferenceException
@@ -236,18 +236,18 @@ myarray = Array[int](10)
 ```py
 items = SomeObject.GetArray()
 
-# Get first item
+# 获取第一项
 v = items[0]
 items[0] = v
 
-# Get last item
+# 获取最后一项
 v = items[-1]
 items[-1] = v
 
-# Get length
+# 获取长度
 l = len(items)
 
-# Containment test
+# 内容测试
 test = v in items
 ```
 
@@ -261,7 +261,7 @@ items[0, 2, 3]
 
 ## 使用集合
 
-Managed arrays and managed objects that implement the IEnumerable interface can be iterated over using the standard iteration Python idioms:
+实现 IEnumerable 接口的托管数组和托管对象可以使用标准的 Python 迭代习惯用法进行迭代:
 
 ```py
 domain = System.AppDomain.CurrentDomain
@@ -272,23 +272,23 @@ for item in domain.GetAssemblies():
 
 ## 使用 COM 组件
 
-Using Microsoft-provided tools such as `aximp.exe` and `tlbimp.exe`, it is possible to generate managed wrappers for COM libraries. After generating such a wrapper, you can use the libraries from Python just like any other managed code.
+使用微软提供的工具，如 `aximp.exe` 和 `tlbimp.exe`，可以为 COM 库生成托管包装器。在生成这样一个包装器之后，您可以像使用其他托管代码一样在 Python 中使用这些库。
 
-Note: currently you need to put the generated wrappers in the GAC, in the PythonNet assembly directory or on the PYTHONPATH in order to load them.
+注意: 目前，您需要将生成的包装器放在 GAC、PythonNet 程序集目录或 PYTHONPATH 中，以便加载它们。
 
 ## 类型转换
 
-Type conversion under Python for .NET is fairly straightforward - most elemental Python types (string, int, long, etc.) convert automatically to compatible managed equivalents (String, Int32, etc.) and vice-versa. Note that all strings returned from the CLR are returned as unicode.
+在 Python for .NET 下进行的类型转换相当简单——大多数基本的 Python 类型 (string、int、long等) 自动转换为兼容的对等托管类型 (string、Int32 等)，反之亦然。注意，从 CLR 返回的所有字符串都是 unicode 类型。
 
-Types that do not have a logical equivalent in Python are exposed as instances of managed classes or structs (System.Decimal is an example).
+在 Python 中没有逻辑等同物的类型被公开为托管类或结构体 (System.Decimal 就是一个例子)的实例。
 
-The .NET architecture makes a distinction between `value types` and `reference types`. Reference types are allocated on the heap, and value types are allocated either on the stack or in-line within an object.
+.NET 架构区分了 `值类型` 和 `引用类型`。引用类型在堆上分配，值类型要么在堆栈上分配，要么在对象中内联分配。
 
-A process called `boxing` is used in .NET to allow code to treat a value type as if it were a reference type. Boxing causes a separate copy of the value type object to be created on the heap, which then has reference type semantics.
+在 .NET 中使用了一个名为 `装箱` 的过程，允许代码将值类型当作引用类型。装箱导致在堆上创建值类型对象的单独副本，这样就会具有引用类型语义。
 
-Understanding boxing and the distinction between value types and reference types can be important when using Python for .NET because the Python language has no value type semantics or syntax - in Python "everything is a reference".
+在 Python for .NET 时，理解装箱以及值类型和引用类型之间的区别可能非常重要，因为 Python 语言没有值类型语义或语法——在 Python 中 “一切都是引用”。
 
-Here is a simple example that demonstrates an issue. If you are an experienced C# programmer, you might write the following code:
+下面是一个演示问题的简单示例。如果你是一个经验丰富的 C# 程序员，你可能会编写以下代码:
 
 ```py
 items = System.Array.CreateInstance(Point, 3)
@@ -298,35 +298,35 @@ for i in range(3):
 items[0].X = 1 # won't work!!
 ```
 
-While the spelling of `items[0].X = 1` is the same in C# and Python, there is an important and subtle semantic difference. In C# (and other compiled-to-IL languages), the compiler knows that Point is a value type and can do the Right Thing here, changing the value in place.
+虽然 `items[0].X = 1` 的拼写在 C# 和 Python 中是相同的，但还是有一个重要的和微妙的语义差异。在 C# (和其他编译到 IL 的语言) 中，编译器知道 Point 是值类型，在这里可以做正确的事情，那就是在适当的位置更改值。
 
-In Python however, "everything's a reference", and there is really no spelling or semantic to allow it to do the right thing dynamically. The specific reason that `items[0]` itself doesn't change is that when you say `items[0]`, that getitem operation creates a Python object that holds a reference to the object at `items[0]` via a GCHandle. That causes a ValueType (like Point) to be boxed, so the following setattr (`.X = 1`) changes the state of the boxed value, not the original unboxed value.
+然而，在 Python 中，“一切都是引用”，实际上没有拼写或语义来允许它动态地做正确的事情。`items[0]` 本身没有变化的具体原因是，当你说到 `items[0]` 时，getitem 操作创建了一个 Python 对象，该对象通过 GCHandle 保存对 `items[0]` 对象的引用。这会导致 ValueType (类似 Point) 被装箱，因此接下来的 setattr (`.X = 1`) 更改已装箱值的状态，而不是原始未装箱值的状态。
 
-The rule in Python is essentially:
+Python 中的规则实质上是:
 
-> the result of any attribute or item access is a boxed value
+> 任何属性或项访问的结果都是一个已装箱的值
 
-and that can be important in how you approach your code.
+而这对于处理代码很重要。
 
-Because there are no value type semantics or syntax in Python, you may need to modify your approach. To revisit the previous example, we can ensure that the changes we want to make to an array item aren't "lost" by resetting an array member after making changes to it:
+因为 Python 中没有值类型语义或语法，所以您可能需要修改您的方法。为了重温前面的例子，我们可以确保我们想要对数组项进行的更改不会 “丢失”，方法是在对数组项进行更改后重置数组成员:
 
 ```py
 items = System.Array.CreateInstance(Point, 3)
 for i in range(3):
     items[i] = Point(0, 0)
 
-# This _will_ work. We get 'item' as a boxed copy of the Point
-# object actually stored in the array. After making our changes
-# we re-set the array item to update the bits in the array.
+# 这 _将会_ 工作。我们将 “item” 作为 Point 对象的
+# 装箱副本实际存储在数组中。进行更改后，我们重新
+# 设置数组项以更新数组。
 
 item = items[0]
 item.X = 1
 items[0] = item
 ```
 
-This is not unlike some of the cases you can find in C# where you have to know about boxing behavior to avoid similar kinds of `lost update` problems (generally because an implicit boxing happened that was not taken into account in the code).
+这与你在 C# 中发现的一些情况类似，您必须了解装箱行为，以避免类似 `更新丢失` 的问题 (通常是因为代码中没有考虑到隐式装箱)。
 
-This is the same thing, just the manifestation is a little different in Python. See the .NET documentation for more details on boxing and the differences between value types and reference types.
+这是一样的，只是在 Python 中表现有点不同。有关装箱以及值类型和引用类型之间的区别的更多细节，请参阅 .NET 文档。
 
 ## 嵌入 Python
 
@@ -388,22 +388,22 @@ public class Person
 为了将 C# 对象传递给 Python 运行时，必须将其转换为 `PyObject`。这是使用 `ToPython()` 扩展方法完成的。然后可以将 `PyObject` 设置为 `PyScope` 中的一个变量。从作用域执行的代码将有权访问这个变量:
 
 ```cs
-// create a person object
+// 创建一个 person 对象
 Person person = new Person("John", "Smith");
 
-// acquire the GIL before using the Python interpreter
+// 在使用 Python 解释器之前获取 GIL
 using (Py.GIL())
 {
-    // create a Python scope
+    // 创建 Python 作用域
     using (PyScope scope = Py.CreateScope())
     {
-        // convert the Person object to a PyObject
+        // 将 Person 对象转换为 PyObject
         PyObject pyPerson = person.ToPython();
 
-        // create a Python variable "person"
+        // 创建 Python 变量 "person"
         scope.Set("person", pyPerson);
 
-        // the person object may now be used in Python
+        // person 对象现在可以在 Python 中使用了
         string code = "fullName = person.FirstName + ' ' + person.LastName";
         scope.Exec(code);
     }
