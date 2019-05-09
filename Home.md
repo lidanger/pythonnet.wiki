@@ -11,7 +11,7 @@
 4. [使用 Python.NET 的项目](https://github.com/lidanger/pythonnet/wiki/Projects-using-pythonnet)
 
 5. 教程:
-  - [简明教程](https://github.com/pythonnet/pythonnet/blob/master/README.md) 
+  - [简短教程](https://github.com/pythonnet/pythonnet/blob/master/README.md) 
   - [扩展教程](https://github.com/lidanger/pythonnet/wiki/pythonnet.github.io)
   - [调用动态库](https://github.com/pythonnet/pythonnet/wiki/How-do-call-dynamic-library)
   - [定制互操作](https://github.com/pythonnet/pythonnet/wiki/Customizing-interop)

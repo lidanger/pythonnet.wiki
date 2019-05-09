@@ -1,37 +1,37 @@
-These 3 debugging scenarios below are based on 2 articles from PTVS docs:
+下面的 3 个调试场景基于 PTVS 文档中的 2 篇文章:
 
 https://docs.microsoft.com/en-us/visualstudio/python/debugging-mixed-mode
 https://docs.microsoft.com/en-us/visualstudio/python/debugging-cross-platform-remote
 
-Important pre-requisites:
+重要的前提条件:
 
-* Install CPython with debugging symbols and binaries, like described in PTVS docs
+* 安装带有调试符号和二进制文件的 CPython，如PTVS文档中所述
 
-* Enable native code debugging in Visual Studio project settings
+* 在 Visual Studio 项目设置中启用本地代码调试
 
-* Python.NET 2.3.0+ and Visual Studio 2017, ptvsd 3.1.0+,  Python 3.5+ are tested for these 3 scenarios 
+* Python.NET 2.3.0+ 和 Visual Studio 2017, ptvsd 3.1.0+,  Python 3.5+ 分别针对这三个场景进行了测试 
 
 
 
-1. Attach mixed-mode cross-language debugger (Python, Managed, Native) to pythonnet:
+1. 将混合模式跨语言调试器 (Python、托管、本机) 附加到 pythonnet:
 
-* switch to `DEBUG=1`.
-* select Managed (4.0+) + Native + Python debug engines manually.
+* 切换为 `DEBUG=1`。
+* 手动选择 Managed (4.0+) + Native + Python 调试引擎。
 
 ![](http://i.imgur.com/5mz0cWw.gif)
 
-2. Attach Python debugger engine to Python code embedded with pythonnet:
+2. 将 Python 调试器引擎附加到嵌入 pythonnet 的 Python 代码中:
 
-* switch to `DEBUG=2`.
-* select Python debug engine manually.
+* 切换为 `DEBUG=2`。
+* 手动选择 Python 调试引擎。
 
 ![](http://i.imgur.com/425y5JB.gif)
 
-3. Attach Python remote debugger (ptvsd) to Python code embedded with pythonnet: 
+3. 将 Python 远程调试器 (ptvsd) 附加到嵌入 pythonnet 的 Python 代码中:
 
-* switch to `DEBUG=3`.
-* select Python Remote Debugging option (ptvsd) in Connection Type.
-* specify transport string in Connection target: `tcp://localhost@clr:5678`
+* 切换为 `DEBUG=3`。
+* 在连接类型中选择 Python 远程调试选项 (ptvsd)。
+* 在连接目标中指定传输字符串: `tcp://localhost@clr:5678`
 
 ![](http://i.imgur.com/J3k4uVn.gif)
 
@@ -56,7 +56,7 @@ namespace mixedmode
                 Console.WriteLine("Imported testing module");
                 if ((int)pymod.DEBUG == 1)
                 {
-                    AttachDebugger(); // enable this for mixed-mode debugging
+                    AttachDebugger(); // 为混合模式调试启用此功能
                 }
                 res = pymod.pyfunc();
             }
@@ -81,9 +81,9 @@ namespace mixedmode
 `mixedmode.py`
 
 ```python
-DEBUG=2 # 1 - mixed-mode cross-language debugger
-        # 2 - attach Python debugger
-        # 3 - ptvsd remote debugging
+DEBUG=2 # 1 - 混合模式跨语言调试器
+        # 2 - 附加 Python 调试器
+        # 3 - ptvsd 远程调试
 
 import clr
 

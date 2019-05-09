@@ -1,10 +1,10 @@
-* C# magic for Jupyter notebooks (integrated into pythonnet since 2016):
+* 用于 Jupyter 笔记本的 C# 魔法 (2016 年集成到 pythonnet):
 
 http://www.xavierdupre.fr/blog/2014-09-20_nojs.html
 
 https://github.com/pythonnet/clrmagic
 
-* WPF and WinForms applications using pythonnet:
+* 使用 pythonnet 的 WPF 和 WinForms 应用程序:
 
 http://kozyarchuk.blogspot.com/2015/03/winforms-with-python-by-kozyarchuk.html
 
@@ -13,11 +13,11 @@ http://kozyarchuk.blogspot.com/2015/03/testing-winforms-with-python.html
 http://pyvideo.org/pygotham-2015/writing-winforms-and-wpf-applications-in-python.html
 
 
-* pywebview (A lightweight cross-platform native wrapper around a webview component that allows to display HTML content in its own dedicated window):
+* pywebview (一个轻量级的 webview 组件跨平台原生包装器，允许在它自己的专用窗口中显示 HTML 内容):
 
 https://github.com/r0x0r/pywebview
 
-* SadConsole with Python support:
+* 支持 Python 的 SadConsole:
 
 https://www.reddit.com/r/sadconsole/comments/5nlwfn/sadconsole_running_in_python/
 
@@ -25,53 +25,53 @@ https://www.reddit.com/r/sadconsole/comments/5nlwfn/sadconsole_running_in_python
 
 https://www.nuget.org/packages/QuantConnect.pythonnet/
 
-* pySMS (Python based website automation toolset):
+* pySMS (基于 Python 的网站自动化工具集):
 
 https://github.com/IanDoarn/pySMS
 
-* MatMRI/PyMRI, library for communication with Magnetic Resonance Imaging (MRI) systems: 
+* MatMRI/PyMRI，用于与磁共振成像 (MRI) 系统通信的库: 
 
 http://www.proteus-mrighifu.net/matmri.html
 
-* Load a shared library (and access a 32-bit library from 64-bit Python)
+* 加载共享库 (并从 64 位 Python 访问 32 位库)
 
 https://github.com/MSLNZ/msl-loadlib
 
-* Toga GUI toolkit for Python from PyBee (BeeWare) project:
+* 来自 PyBee (BeeWare) 项目的 Python Toga GUI工具包:
 
 https://github.com/pybee/toga/tree/master/src/winforms
 
-* DWSIM open-source process simulator written in VB.NET:
+* 用 VB.NET 编写的 DWSIM 开源过程模拟器:
 
 https://github.com/DanWBR/dwsim5/blob/master/DWSIM.UnitOperations/Unit%20Operations/PythonScriptUO.vb
 
-* DSPACE embedded control and software:
+* DSPACE 嵌入式控制及软件:
 
 https://www.dspace.com/support/patches/TASC/PAPI/HIL_API_Python_XIL_API_PythonNET_MigrationGuide.pdf
 
-* Machine learning using Keras, tensorflow, and pythonnet:
+* 使用 Keras、tensorflow 和 pythonnet 进行机器学习:
 
 http://www.cig2017.com/wp-content/uploads/2017/08/paper_55.pdf
 https://www.quantconnect.com/forum/discussion/1918/update-python-library-support/p1
 
 * OSISOFT: https://pisquare.osisoft.com/people/rborges/blog/2016/08/01/pi-and-python-pithon
 
-* Powershell integration with pythonnet:
+* 集成 pythonnet 的 Powershell:
 
 https://github.com/adamdriscoll/snek
 
-* Microsoft Graph Engine and its graph query language:
+* Microsoft Graph Engine 和它的图形查询语言:
 
 https://github.com/Microsoft/GraphEngine
 
-* Microsoft Quantum Development Kit
+* Microsoft Quantum 开发工具包
 
 https://github.com/Microsoft/Quantum
 
-* Unity 3D Game Engine (derivative of Mono runtime):
+* Unity 3D 游戏引擎 (Mono runtime 运行时的衍生品):
 
 https://github.com/Unity-Technologies/pythonnet
 
-* Keysight Technologies, electronics test and measurement equipment and software:
+* Keysight 技术，电子测试和测量设备和软件:
 
 https://www.keysight.com/upload/cmc_upload/All/Keysight_DigitalTestApps_Programming_Guide.pdf

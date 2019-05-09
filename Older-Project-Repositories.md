@@ -1,4 +1,4 @@
-Repositories that were used before history of the git repo started:
+在开始使用 git 库之前使用的存储库:
 
 https://sourceforge.net/projects/peachfuzz/files/OldFiles/
 

@@ -1,16 +1,16 @@
-Welcome to the pythonnet troubleshooting wiki on Windows, Linux, and OSX!
+欢迎来到 Windows、Linux 和 OSX 的 pythonnet 疑难解答 wiki !
 
-If you get errors first things to check
+如果有错误，首先要检查
 
-# Latest pythonnet is installed
+# 安装了最新的 pythonnet
 
 Pythonnet consists of 2 DLLs: clr.pyd (clr.so or clr.dylib on Linux and OSX) and Python.Runtime.dll, first DLL is used to embed .NET in CPython with `import clr` statement and second DLL is used to embed CPython in .NET.
 
-## From PYPI
+## 从 PYPI
 
 `pip install pythonnet [--pre] -U` (--pre gets the latest development build uploaded to PyPI)
 
-## Built from master branch on github
+## 由 github 上的 master 分支构建
 
 https://github.com/pythonnet/pythonnet/tree/master
 
@@ -22,13 +22,13 @@ https://github.com/3F/DllExport/blob/master/RGiesecke.DllExport/Parsing/Actions/
 
 Alternative solution is just to change system language to English before building `clrmodule` project.
 
-### 1. Build in Visual Studio
+### 1. 在 Visual Studio 中构建
 
 The correct set of compilation symbols are selected with `UCS2` (`UCS4` for `Mono`), `x86` or `x64` build of CPython and Python version flag (`PYTHON2..PYTHON3`, `PYTHON27..PYTHON36`). Visual Studio provides `Release/Debug`, `Mono/Windows`, `Python 2/3`, `x86/x64` configurations from solution, but `PYTHON34..PYTHON36` flags need to be set manually in the properties of the projects `Python.Runtime.csproj` and `clrmodule.csproj`.
 
 Copy clr.pyd and Python.Runtime.DLL to `PYTHONFOLDER\Lib\site-packages\` or include their location path to search paths 
 
-### 2. Build and install from command-line
+### 2. 从命令行构建和安装
 
 If you have Visual Studio installed, run Developer Command Prompt for VS as it has all the development paths set up. Otherwise you may experience `RuntimeError: mt.exe could not be found` when trying to install via pip.
 
@@ -55,30 +55,30 @@ To install on Linux some dependencies are required such as:
 * glib (`sudo apt-get install libglib2.0-dev`)
 * python-dev
 
-# CPython 2.7-3.6 installed 
+# 安装了 CPython 2.7-3.6 
 
 Installed CPython is reachable by %PATH% or %PYTHONHOME% environment variables.
 
-# .NET 4.0+ is installed
+# 安装了 .NET 4.0+ 
 
 Pythonnet relies DLR and Hashset only added since CLR 4.0.
 
-# No left-over 
+# 没有遗留
 
-No left-over pythonnet assemblies in CPython folders (such as site-packages) or in GAC for CLR 2/4.
+在 CPython 文件夹 (例如 site-packages) 或 CLR 2/4 的 GAC 中没有遗留的 pythonnet 程序集。
 
-# 3 WinForms demos
+# 3 WinForms 演示
 
 Make sure that all 3 WinForms demos are showing without errors:
 * `helloform.py`
 * `splitter.py`
 * `wordpad.py`
 
-# nPython.exe console apps works
+# nPython.exe 控制台应用程序工作
 
 nPython.exe shows an example of embedding CPython runtime in C# application using pythonnet.
 
-# Tests passing
+# 测试通过
 
 Make sure that all Python tests are passing locally by running these commands:
 `pip install pytest`
@@ -88,12 +88,12 @@ Note that Python.Test.dll needs to be copied to `PYTHONFOLDER\Lib\site-packages\
 
 You can also run `NUnit` tests for embedding CPython in .NET using `Python.EmbeddingTest.dll`.
 
-# Read the tutorials:
+# 阅读教程:
 
 https://pythonnet.github.io
 https://github.com/pythonnet/pythonnet/blob/master/README.md
 
-# Importing and adding references to .NET assemblies from Python:
+# 在 Python 导入和添加对 .NET 程序集的引用: 
 
 `clr.AddReference("Assembly_Name")` works by looking at "Assembly_Name" without ".DLL"
 
@@ -101,7 +101,7 @@ Add path of .NET assembly "Assembly_Name" to `sys.path` before using it from Pyt
 
 `import Namespace_In_CLR` works by importing the .NET namespace "Namespace_In_CLR" in assembly "Assembly_Name", which can be different!
 
-# Common errors
+# 公用错误
 
 System.BadImageFormatException: 'Could not load file or assembly 'Python.Runtime...' - mismatch of architecture (x86, x64) between Python and .NET.
 
@@ -112,7 +112,7 @@ https://github.com/pythonnet/pythonnet/issues/463
 https://github.com/pythonnet/pythonnet/issues/467
 
 
-# Report back
+# 回报
 
 * Report wrong result or exception and traceback
 
@@ -120,13 +120,13 @@ https://github.com/pythonnet/pythonnet/issues/467
 
 * The versions and x86/x64 architecture of your Python, .NET/Mono, and OS.
 
-# Assembly binding errors
+# 程序集绑定错误
 
 When using .NET DLLs from pythonnet, analyze assembly binding errors using [fuslogvw.exe](https://msdn.microsoft.com/en-us/library/e74a18c4.aspx).
 
 When not sure about namespaces in the DLL, then use [ILSPY](http://ilspy.net/) for this purpose.
 
-# Check history
+# 查看 history
 
 Check stackoverflow, mailing list archive, and past github issues:
 
@@ -136,7 +136,7 @@ https://mail.python.org/pipermail/pythondotnet
 
 https://github.com/pythonnet/pythonnet/issues
 
-# OSX Notes:
+# OSX 笔记:
 
 Please review these issues with common pitfalls on Mac OSX:
 
@@ -151,7 +151,7 @@ There are currently (2017-11-20) two options for installing mono on OSX:
 1. [Homebrew formula for building mono-5.0.1.1](http://brewformulas.org/Mono)
 2. [Xamarin Latest Mono Mac Package](http://www.mono-project.com/download/#download-mac) which can also be install using [Homebrew-Cask](https://caskroom.github.io/), just [search for `mono-mdk`](https://caskroom.github.io/search), or [read the Caskroom docs](https://github.com/caskroom/homebrew-cask#learn-more)
 
-## Installation instructions for Homebrew mono formula:
+## 自制 mono 配方安装说明:
 
 * `brew install pkg-config`
 * `brew install glib --universal`
@@ -165,7 +165,7 @@ There are currently (2017-11-20) two options for installing mono on OSX:
 * `export DYLD_LIBRARY_PATH=/Library/Frameworks/Mono.framework/Versions/Current/lib`
 * `USE_OSX_FRAMEWORKS=0 ARCHFLAGS="-arch x86_64" pip install git+https://github.com/pythonnet/pythonnet`
 
-## Installation instructions for Homebrew-Cask mono-mdk:
+## Homebrew-Cask mono-mdk 安装说明:
 You may need to `tap` the caskroom first.
 
     $ brew update  # update homebrew

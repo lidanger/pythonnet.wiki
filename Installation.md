@@ -1,4 +1,4 @@
-If you have issues during installation, then here is troubleshooting wiki:
+如果你在安装过程中遇到问题，那么这里是故障排除wiki:
 
 https://github.com/pythonnet/pythonnet/wiki/Troubleshooting-on-Windows,-Linux,-and-OSX
 
@@ -8,30 +8,30 @@ https://github.com/pythonnet/pythonnet/wiki/Troubleshooting-on-Windows,-Linux,-a
 
 https://pypi.python.org/pypi/pythonnet
 
-Wheels on Windows are available.
+Windows 上的轮子是可用的。
 
 TODO: [Manylinux Wheels](https://github.com/pythonnet/pythonnet/issues/258).
 
-## GitHub installation from master branch
+## 从 GitHub 主分支安装
 
 `pip install git+https://github.com/pythonnet/pythonnet`
 
-or download the zip archive of master branch (or run `git clone https://github.com/pythonnet/pythonnet`) 
-and run these commands from unzipped directory:
+或下载主分支的 zip 归档文件 (或运行 `git clone https://github.com/pythonnet/pythonnet`) 
+并在解压缩目录运行以下命令:
 
 - `python setup.py bdist_wheel --xplat`<br/>remove `--xplat` to use Mono on OSX and Linux, or to avoid .NET Core builds on Windows.
 
 - `pip install --no-index --find-links=.\dist\ pythonnet`<br/>(Windows, use `/dist/` on Linux)
 
-or from pull requests, e.g.:
+或者从 pull 请求中，例如:
 
 - `pip install git+https://github.com/yagweb/pythonnet@add_scope`
 
-## Windows binaries from master or pull requests
+## 来自主分支或 pull 请求的 Windows 二进制文件
 
 - https://ci.appveyor.com/project/pythonnet/pythonnet/branch/master
 
-Select `job name` ⇒ `artifacts`
+选择 `job name` ⇒ `artifacts`
 
 ## Docker
 
@@ -58,7 +58,7 @@ pip install -i https://pypi.anaconda.org/pythonnet/simple pythonnet
 
 - https://anaconda.org/pythonnet/pythonnet
 
-## chocolatey (only Python 2.7, x86)
+## chocolatey (只支持 Python 2.7, x86)
 
 ```bash
 choco install pythonnet -pre
@@ -66,6 +66,6 @@ choco install pythonnet -pre
 
 - https://chocolatey.org/packages/pythonnet
 
-## Unofficial Windows Binaries for Python Extension Packages
+## Python 扩展包的非官方 Windows 二进制文件
 
 - http://www.lfd.uci.edu/~gohlke/pythonlibs/#pythonnet
