@@ -1,4 +1,4 @@
-如果你在安装过程中遇到问题，那么这里是故障排除wiki:
+如果你在安装过程中遇到问题，那么这里是故障排除 wiki:
 
 https://github.com/pythonnet/pythonnet/wiki/Troubleshooting-on-Windows,-Linux,-and-OSX
 
