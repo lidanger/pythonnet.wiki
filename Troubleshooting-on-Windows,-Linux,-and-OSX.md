@@ -140,12 +140,12 @@ https://github.com/pythonnet/pythonnet/issues
 
 OSX: 请回顾这些在 Mac OSX 上的问题与常见的陷阱 OSX:
 
-* [Install pythonnet 2.3.0 on mac #525](../issues/525)
-* [Can't install pythonnet with Mono 5 #470](../issues/470)
-* [installing pythonnet on Mac Sierra #465](../issues/465)
-* [Libraries missing after setup.py install on OSX #392](../issues/392)
+* [Install pythonnet 2.3.0 on mac #525](https://github.com/pythonnet/pythonnet/issues/525)
+* [Can't install pythonnet with Mono 5 #470](https://github.com/pythonnet/pythonnet/issues/470)
+* [installing pythonnet on Mac Sierra #465](https://github.com/pythonnet/pythonnet/issues/465)
+* [Libraries missing after setup.py install on OSX #392](https://github.com/pythonnet/pythonnet/issues/392)
 * [Python.Runtime.dll.config under Mac OSX, Anaconda and brew mono #120
-](../issues/120)
+](https://github.com/pythonnet/pythonnet/issues/120)
 
 目前 (2017-11-20) 在 OSX 上安装 mono 有两种选择:
 1. [Homebrew 用于构建 mono-5.0.1.1 的配方](http://brewformulas.org/Mono)
